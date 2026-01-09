@@ -366,14 +366,4 @@ docker-compose logs dashboard
 docker-compose logs checkout
 ```
 
-## License
 
-MIT
-
-## Support
-
-For issues, please create a GitHub issue or contact the development team.
-
----
-
-**Made with ❤️ for Fintech**
