@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { validateVPA } from '../utils/validators';
+import { formatCurrency } from '../utils/formatters';
 
-export default function UPIForm({ onSubmit }) {
+export default function UPIForm({ onSubmit, amount, currency }) {
   const [vpa, setVpa] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -52,7 +53,7 @@ export default function UPIForm({ onSubmit }) {
         data-test-id="pay-button"
         className="pay-button"
       >
-        {loading ? 'Processing...' : 'Pay'}
+        {loading ? 'Processing...' : `Pay ${formatCurrency(amount, currency)}`}
       </button>
     </form>
   );

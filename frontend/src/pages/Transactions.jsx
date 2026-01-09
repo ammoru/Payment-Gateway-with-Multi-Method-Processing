@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useApi } from '../hooks/useApi';
-import { formatDate, formatCurrency } from '../utils/formatters';
 import Header from '../components/Header';
 import TransactionTable from '../components/TransactionTable';
 import '../styles/transactions.css';
@@ -17,10 +16,11 @@ export default function Transactions() {
 
   useEffect(() => {
     const fetchTransactions = async () => {
+      setLoading(true);
       try {
-        // This would normally fetch from a transaction list endpoint
-        // For now, we'll show empty state or fetch from payment records
-        setTransactions([]);
+        const data = await call('/api/v1/payments?limit=100&offset=0');
+        const payments = Array.isArray(data?.payments) ? data.payments : Array.isArray(data) ? data : [];
+        setTransactions(payments);
       } catch (err) {
         setError('Failed to load transactions');
         console.error(err);

@@ -157,8 +157,20 @@ export default function Checkout() {
                   onSelectMethod={setSelectedMethod}
                 />
 
-                {selectedMethod === 'upi' && <UPIForm onSubmit={handleUPISubmit} />}
-                {selectedMethod === 'card' && <CardForm onSubmit={handleCardSubmit} />}
+                {selectedMethod === 'upi' && (
+                  <UPIForm
+                    onSubmit={handleUPISubmit}
+                    amount={order.amount}
+                    currency={order.currency}
+                  />
+                )}
+                {selectedMethod === 'card' && (
+                  <CardForm
+                    onSubmit={handleCardSubmit}
+                    amount={order.amount}
+                    currency={order.currency}
+                  />
+                )}
               </>
             )}
 

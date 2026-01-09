@@ -51,36 +51,31 @@ export default function Login() {
           {error && <div className="error-message">{error}</div>}
 
           <div className="form-group">
-            <input
-              type="email"
+            <input 
+              data-test-id="email-input" 
+              type="email" 
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              data-test-id="email-input"
               className="form-input"
             />
           </div>
 
           <div className="form-group">
-            <input
-              type="password"
+            <input 
+              data-test-id="password-input" 
+              type="password" 
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              data-test-id="password-input"
               className="form-input"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            data-test-id="login-button"
-            className="login-button"
-          >
-            {loading ? 'Logging in...' : 'Login'}
+          <button data-test-id="login-button" type="submit" disabled={loading} className="login-button">
+            Login
           </button>
         </form>
 

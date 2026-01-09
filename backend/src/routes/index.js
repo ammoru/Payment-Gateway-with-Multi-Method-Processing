@@ -1,7 +1,7 @@
 import express from 'express';
 import { getHealth } from '../controllers/healthController.js';
 import { createOrderHandler, getOrderHandler, getOrderPublicHandler } from '../controllers/orderController.js';
-import { createPaymentHandler, getPaymentHandler, getPaymentPublicHandler, createPaymentPublicHandler, getMerchantDashboardHandler } from '../controllers/paymentController.js';
+import { createPaymentHandler, getPaymentHandler, listPaymentsHandler, getPaymentPublicHandler, createPaymentPublicHandler, getMerchantDashboardHandler } from '../controllers/paymentController.js';
 import { getTestMerchantHandler } from '../controllers/testController.js';
 import authMiddleware from '../middleware/auth.js';
 
@@ -28,6 +28,7 @@ router.get('/api/v1/orders/:order_id', getOrderHandler);
 // Payments
 router.post('/api/v1/payments', createPaymentHandler);
 router.get('/api/v1/payments/:payment_id', getPaymentHandler);
+router.get('/api/v1/payments', listPaymentsHandler);
 
 // Dashboard
 router.get('/api/v1/dashboard', getMerchantDashboardHandler);

@@ -2,18 +2,6 @@ import React from 'react';
 import { formatDate, formatCurrency } from '../utils/formatters';
 
 export default function TransactionTable({ transactions, loading }) {
-  if (loading) {
-    return <div className="loading">Loading transactions...</div>;
-  }
-
-  if (transactions.length === 0) {
-    return (
-      <div className="empty-state">
-        <p>No transactions found</p>
-      </div>
-    );
-  }
-
   return (
     <table className="transactions-table" data-test-id="transactions-table">
       <thead>
@@ -27,7 +15,19 @@ export default function TransactionTable({ transactions, loading }) {
         </tr>
       </thead>
       <tbody>
-        {transactions.map((transaction) => (
+        {loading && (
+          <tr>
+            <td colSpan="6" className="loading">Loading transactions...</td>
+          </tr>
+        )}
+
+        {!loading && transactions.length === 0 && (
+          <tr>
+            <td colSpan="6" className="empty-state">No transactions found</td>
+          </tr>
+        )}
+
+        {!loading && transactions.map((transaction) => (
           <tr key={transaction.id} data-test-id="transaction-row" data-payment-id={transaction.id}>
             <td data-test-id="payment-id">{transaction.id}</td>
             <td data-test-id="order-id">{transaction.order_id}</td>

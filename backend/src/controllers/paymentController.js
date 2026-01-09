@@ -1,4 +1,4 @@
-import { createPayment, getPaymentById, processPayment, getMerchantStats } from '../services/paymentService.js';
+import { createPayment, getPaymentById, processPayment, getMerchantStats, getPaymentsByMerchantId } from '../services/paymentService.js';
 import { getOrderById } from '../services/orderService.js';
 import { validateVPA } from '../utils/validators/vpaValidator.js';
 import { validateCardNumber } from '../utils/validators/luhnValidator.js';
@@ -198,6 +198,26 @@ export const getPaymentHandler = async (req, res) => {
   }
 };
 
+export const listPaymentsHandler = async (req, res) => {
+  try {
+    const merchantId = req.merchant.id;
+    const limit = parseInt(req.query.limit || '100', 10);
+    const offset = parseInt(req.query.offset || '0', 10);
+
+    const payments = await getPaymentsByMerchantId(merchantId, limit, offset);
+
+    res.status(HTTP_STATUS.OK).json({ payments });
+  } catch (error) {
+    console.error('List payments error:', error);
+    res.status(HTTP_STATUS.INTERNAL_ERROR).json({
+      error: {
+        code: 'INTERNAL_ERROR',
+        description: 'Failed to list payments'
+      }
+    });
+  }
+};
+
 export const getPaymentPublicHandler = async (req, res) => {
   try {
     const { payment_id } = req.params;
@@ -392,6 +412,7 @@ export const getMerchantDashboardHandler = async (req, res) => {
 export default {
   createPaymentHandler,
   getPaymentHandler,
+  listPaymentsHandler,
   getPaymentPublicHandler,
   createPaymentPublicHandler,
   getMerchantDashboardHandler

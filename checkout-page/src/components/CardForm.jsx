@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { validateCardNumber, validateExpiry } from '../utils/validators';
+import { formatCurrency } from '../utils/formatters';
 
-export default function CardForm({ onSubmit }) {
+export default function CardForm({ onSubmit, amount, currency }) {
   const [cardNumber, setCardNumber] = useState('');
   const [expiry, setExpiry] = useState('');
   const [cvv, setCvv] = useState('');
@@ -145,7 +146,7 @@ export default function CardForm({ onSubmit }) {
         data-test-id="pay-button"
         className="pay-button"
       >
-        {loading ? 'Processing...' : 'Pay'}
+        {loading ? 'Processing...' : `Pay ${formatCurrency(amount, currency)}`}
       </button>
     </form>
   );
